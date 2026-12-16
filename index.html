@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Movie Zone: izleyip sevdiğim filmlerin kişisel listesi.">
+    <title>Movie Zone | Ana Sayfa</title>
+
+    <!-- Başlık fontu: Oswald (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Üst kısım: logo ve menü (her sayfada aynı) -->
+<header>
+    <div class="kapsayici">
+        <a href="index.html" class="logo" lang="en">Movie<span>Zone</span></a>
+
+        <input type="checkbox" id="menu-ac">
+        <label for="menu-ac" class="menu-dugme">Menü</label>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
+                <li><a href="filmler.html">Filmler</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="kapsayici">
+
+    <!-- Giriş bölümü -->
+    <section class="giris">
+        <div>
+            <p class="etiket">Kişisel film listesi</p>
+            <h1>Bu akşam ne <em>izlesem?</em></h1>
+            <p>
+                Bu sitede son yıllarda izleyip en çok sevdiğim filmleri topladım.
+                Her birinin altına neden sevdiğimi kısaca yazdım. Kararsız kaldığın
+                bir akşam belki işine yarar.
+            </p>
+            <div class="giris-dugmeler">
+                <a href="filmler.html" class="dugme">Listeye göz at</a>
+                <a href="iletisim.html" class="dugme cerceve">Bana film öner</a>
+            </div>
+        </div>
+
+        <div class="afis-yigini">
+            <img src="images/your-name.jpg" alt="Your Name filminin afişi">
+            <img src="images/oppenheimer.jpg" alt="Oppenheimer filminin afişi">
+            <img src="images/dune.jpg" alt="Dune filminin afişi">
+        </div>
+    </section>
+
+    <!-- Haftanın filmi -->
+    <section class="bolum">
+        <div class="bolum-baslik">
+            <h2>Haftanın filmi</h2>
+        </div>
+
+        <article class="haftanin-filmi">
+            <img src="images/spider-verse.jpg" alt="Spider-Man: Across the Spider-Verse filminin afişi">
+
+            <div>
+                <h3 lang="en">Spider-Man: Across the Spider-Verse</h3>
+                <p class="kunye">2023 · Animasyon, Aksiyon · 140 dk</p>
+
+                <p>
+                    Miles Morales bu sefer başka evrenlerden gelen örümcek kahramanlarla
+                    karşılaşıyor ve kendi hikâyesini kimin yazacağına karar vermek zorunda kalıyor.
+                </p>
+                <p>
+                    Animasyonu ilk filmden bile daha cesur. Her evren farklı bir çizim
+                    tarzıyla anlatılmış; bir sahnede suluboya, diğerinde çizgi roman görüyorsun.
+                </p>
+
+                <blockquote class="not">
+                    Sinemada izledikten sonra bir hafta boyunca müziğini dinledim.
+                </blockquote>
+
+                <a href="filmler.html" class="dugme cerceve">Diğer filmler</a>
+            </div>
+        </article>
+    </section>
+
+    <!-- Son eklenenler -->
+    <section class="bolum">
+        <div class="bolum-baslik">
+            <h2>Son eklenenler</h2>
+            <a href="filmler.html">Tümünü gör</a>
+        </div>
+
+        <div class="filmler">
+            <article class="film">
+                <figure>
+                    <img src="images/joker.jpg" alt="Joker filminin afişi">
+                </figure>
+                <h3 lang="en">Joker</h3>
+                <p class="kunye">2019 · Gerilim, Dram</p>
+                <p>Gotham'da dışlanmış bir adamın yavaş yavaş karanlığa sürüklenişi.</p>
+            </article>
+
+            <article class="film">
+                <figure>
+                    <img src="images/infinity-war.jpg" alt="Avengers: Infinity War filminin afişi">
+                </figure>
+                <h3 lang="en">Avengers: Infinity War</h3>
+                <p class="kunye">2018 · Aksiyon, Fantastik</p>
+                <p>Bu kez kötü karakterin hikâyesi kahramanlarınkinden daha önde.</p>
+            </article>
+
+            <article class="film">
+                <figure>
+                    <img src="images/dune.jpg" alt="Dune filminin afişi">
+                </figure>
+                <h3 lang="en">Dune</h3>
+                <p class="kunye">2021 · Bilim Kurgu</p>
+                <p>Büyük ekranda izlenmesi gereken, sesi ve görüntüsüyle ağır bir film.</p>
+            </article>
+        </div>
+    </section>
+
+</main>
+
+<!-- Alt bilgi (her sayfada aynı) -->
+<footer>
+    <div class="kapsayici">
+        <p>© 2026 Movie Zone · Web Teknolojileri dönem ödevi</p>
+        <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="filmler.html">Filmler</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,675 @@
+/* =========================================================
+   Movie Zone - stil dosyası
+   Fikir: eski bir sinema dergisi / afiş havası.
+   Koyu zemin, krem renkli yazı, tek vurgu rengi (sarı).
+   ========================================================= */
+
+/* Renkleri tek yerden değiştirebilmek için değişken kullandım */
+:root {
+    --zemin: #161412;
+    --kutu: #201d1a;
+    --cizgi: #3a342e;
+    --yazi: #ece4d6;
+    --soluk: #a39a8c;
+    --sari: #e0b23c;
+    --kirmizi: #c8412c;
+
+    --baslik-font: "Oswald", "Arial Narrow", sans-serif;
+    --govde-font: Georgia, "Times New Roman", serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--zemin);
+    color: var(--yazi);
+    font-family: var(--govde-font);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--sari);
+}
+
+h1, h2, h3 {
+    font-family: var(--baslik-font);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.15;
+}
+
+/* Sayfa içeriğini ortalayan kapsayıcı */
+.kapsayici {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---------- Üst kısım ve menü ---------- */
+
+header {
+    border-bottom: 1px solid var(--cizgi);
+}
+
+header .kapsayici {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 18px 0;
+}
+
+.logo {
+    font-family: var(--baslik-font);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yazi);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--sari);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 15px;
+    color: var(--soluk);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    color: var(--yazi);
+}
+
+/* Hangi sayfada olduğumuzu gösteren alt çizgi */
+nav a.aktif {
+    color: var(--yazi);
+    border-bottom-color: var(--sari);
+}
+
+/* Mobil menü: JavaScript yerine gizli bir checkbox ile açılıp kapanıyor */
+#menu-ac,
+.menu-dugme {
+    display: none;
+}
+
+/* ---------- Ortak parçalar ---------- */
+
+.etiket {
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: var(--sari);
+    margin-bottom: 10px;
+}
+
+.dugme {
+    display: inline-block;
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 15px;
+    padding: 12px 26px;
+    background: var(--sari);
+    color: var(--zemin);
+    text-decoration: none;
+    border: 2px solid var(--sari);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.dugme:hover {
+    background: transparent;
+    color: var(--sari);
+}
+
+.dugme.cerceve {
+    background: transparent;
+    color: var(--yazi);
+    border-color: var(--cizgi);
+}
+
+.dugme.cerceve:hover {
+    border-color: var(--yazi);
+}
+
+.bolum {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.bolum-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 28px;
+}
+
+.bolum-baslik h2 {
+    font-size: 30px;
+}
+
+.bolum-baslik a {
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+/* ---------- Ana sayfa: giriş ---------- */
+
+.giris {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    padding: 70px 0;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.giris h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.giris h1 em {
+    font-style: normal;
+    color: var(--sari);
+}
+
+.giris p {
+    color: var(--soluk);
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.giris-dugmeler {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Üst üste, hafif yamuk duran afişler */
+.afis-yigini {
+    position: relative;
+    height: 400px;
+}
+
+.afis-yigini img {
+    position: absolute;
+    width: 210px;
+    border: 6px solid var(--yazi);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.afis-yigini img:nth-child(1) {
+    left: 0;
+    top: 40px;
+    transform: rotate(-7deg);
+}
+
+.afis-yigini img:nth-child(2) {
+    left: 30%;
+    top: 0;
+    transform: rotate(2deg);
+    z-index: 2;
+}
+
+.afis-yigini img:nth-child(3) {
+    right: 0;
+    top: 60px;
+    transform: rotate(8deg);
+}
+
+/* ---------- Ana sayfa: haftanın filmi ---------- */
+
+.haftanin-filmi {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.haftanin-filmi img {
+    border: 1px solid var(--cizgi);
+}
+
+.haftanin-filmi h3 {
+    font-size: 34px;
+    margin-bottom: 6px;
+}
+
+.haftanin-filmi .kunye {
+    margin-bottom: 18px;
+}
+
+.haftanin-filmi p {
+    margin-bottom: 14px;
+}
+
+/* Kenarında sarı çizgi olan kısa alıntı / not */
+.not {
+    border-left: 3px solid var(--sari);
+    padding-left: 18px;
+    color: var(--soluk);
+    font-style: italic;
+    margin: 20px 0;
+}
+
+/* ---------- Film kartları ---------- */
+
+.filmler {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 28px;
+}
+
+.film figure {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.film img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: 1px solid var(--cizgi);
+    filter: grayscale(25%);
+    transition: filter 0.3s;
+}
+
+.film:hover img {
+    filter: grayscale(0);
+}
+
+/* Sol üstteki sıra numarası */
+.sira {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--zemin);
+    color: var(--sari);
+    font-family: var(--baslik-font);
+    font-size: 22px;
+    padding: 4px 12px;
+}
+
+.film h3 {
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.kunye {
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    color: var(--soluk);
+    margin-bottom: 10px;
+}
+
+.film p {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.film-alt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--cizgi);
+    padding-top: 10px;
+    font-family: var(--baslik-font);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.puan {
+    color: var(--sari);
+}
+
+.puan strong {
+    font-size: 20px;
+}
+
+/* ---------- Filmler sayfası: filtre ---------- */
+
+.sayfa-baslik {
+    padding: 55px 0 30px;
+}
+
+.sayfa-baslik h1 {
+    font-size: 52px;
+    margin-bottom: 8px;
+}
+
+.sayfa-baslik p {
+    color: var(--soluk);
+    max-width: 600px;
+}
+
+.arac-cubugu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 0;
+    margin-bottom: 36px;
+    border-top: 1px solid var(--cizgi);
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.turler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+}
+
+.tur {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--soluk);
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+    padding: 4px 0;
+    cursor: pointer;
+}
+
+.tur:hover {
+    color: var(--yazi);
+}
+
+.tur.secili {
+    color: var(--yazi);
+    border-bottom-color: var(--sari);
+}
+
+.arama {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--soluk);
+    color: var(--yazi);
+    font-family: var(--govde-font);
+    font-size: 16px;
+    padding: 6px 2px;
+    width: 230px;
+}
+
+.arama:focus {
+    outline: none;
+    border-bottom-color: var(--sari);
+}
+
+.sonuc-yok {
+    display: none;
+    color: var(--soluk);
+    font-style: italic;
+    padding: 30px 0;
+}
+
+/* ---------- İletişim ---------- */
+
+.iletisim {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 50px;
+    padding-bottom: 60px;
+}
+
+.iletisim-yazi p {
+    margin-bottom: 16px;
+}
+
+address {
+    font-style: normal;
+    border-top: 1px solid var(--cizgi);
+    padding-top: 16px;
+    margin-top: 24px;
+    color: var(--soluk);
+    font-size: 16px;
+}
+
+address strong {
+    display: block;
+    color: var(--yazi);
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+form {
+    background: var(--kutu);
+    border: 1px solid var(--cizgi);
+    padding: 30px;
+}
+
+.alan {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-family: var(--baslik-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    background: var(--zemin);
+    border: 1px solid var(--cizgi);
+    border-radius: 2px;
+    color: var(--yazi);
+    font-family: var(--govde-font);
+    font-size: 16px;
+    padding: 11px 12px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--sari);
+}
+
+/* Kullanıcı alana yazıp çıktıktan sonra hatalıysa kırmızı çerçeve ve uyarı.
+   :user-invalid sayfa ilk açıldığında değil, kullanıcı dokunduktan sonra çalışır. */
+.uyari {
+    display: none;
+    color: var(--kirmizi);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+input:user-invalid,
+textarea:user-invalid {
+    border-color: var(--kirmizi);
+}
+
+input:user-invalid + .uyari,
+textarea:user-invalid + .uyari {
+    display: block;
+}
+
+.onay {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 15px;
+    color: var(--soluk);
+    margin-bottom: 22px;
+}
+
+.onay input {
+    accent-color: var(--sari);
+    width: 17px;
+    height: 17px;
+}
+
+.basarili {
+    display: none;
+    border: 1px solid var(--sari);
+    color: var(--sari);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Alt bilgi ---------- */
+
+footer {
+    margin-top: 20px;
+    padding: 30px 0;
+    color: var(--soluk);
+    font-size: 15px;
+}
+
+footer .kapsayici {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+footer ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+footer a {
+    color: var(--soluk);
+}
+
+footer a:hover {
+    color: var(--yazi);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 900px) {
+    .giris,
+    .iletisim {
+        grid-template-columns: 1fr;
+    }
+
+    .giris h1 {
+        font-size: 50px;
+    }
+
+    .afis-yigini {
+        height: 340px;
+        max-width: 480px;
+    }
+
+    .afis-yigini img {
+        width: 170px;
+    }
+
+    .filmler {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Telefon ---------- */
+
+@media (max-width: 600px) {
+    /* Hamburger düğmesi görünür, menü gizlenir */
+    .menu-dugme {
+        display: block;
+        font-family: var(--baslik-font);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 14px;
+        border: 1px solid var(--cizgi);
+        padding: 6px 12px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 18px;
+    }
+
+    /* Checkbox işaretlenince menü açılır */
+    #menu-ac:checked ~ nav {
+        display: block;
+    }
+
+    .giris h1,
+    .sayfa-baslik h1 {
+        font-size: 40px;
+    }
+
+    .afis-yigini {
+        height: 260px;
+    }
+
+    .afis-yigini img {
+        width: 130px;
+        border-width: 4px;
+    }
+
+    .haftanin-filmi,
+    .filmler {
+        grid-template-columns: 1fr;
+    }
+
+    .haftanin-filmi img {
+        max-width: 240px;
+    }
+
+    .arama {
+        width: 100%;
+    }
+
+    form {
+        padding: 20px;
+    }
+}

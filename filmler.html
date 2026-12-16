@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Movie Zone film listesi: türe göre filtrele, adına göre ara.">
+    <title>Movie Zone | Filmler</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="kapsayici">
+        <a href="index.html" class="logo" lang="en">Movie<span>Zone</span></a>
+
+        <input type="checkbox" id="menu-ac">
+        <label for="menu-ac" class="menu-dugme">Menü</label>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="filmler.html" class="aktif">Filmler</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="kapsayici">
+
+    <section class="sayfa-baslik">
+        <p class="etiket">Liste</p>
+        <h1>Filmler</h1>
+        <p>
+            Sıralama tamamen kişisel. Puanlar IMDb'den, yorumlar benden.
+            Türe göre filtreleyebilir ya da adını yazarak arayabilirsin.
+        </p>
+    </section>
+
+    <!-- Tür filtresi ve arama kutusu (js/script.js ile çalışır) -->
+    <div class="arac-cubugu">
+        <div class="turler">
+            <button class="tur secili" data-tur="hepsi">Tümü</button>
+            <button class="tur" data-tur="dram">Dram</button>
+            <button class="tur" data-tur="bilimkurgu">Bilim Kurgu</button>
+            <button class="tur" data-tur="animasyon">Animasyon</button>
+            <button class="tur" data-tur="aksiyon">Aksiyon</button>
+        </div>
+        <input type="search" id="arama" class="arama" placeholder="Film ara..." aria-label="Film ara">
+    </div>
+
+    <div class="filmler">
+
+        <article class="film" data-tur="animasyon aksiyon">
+            <figure>
+                <img src="images/spider-verse.jpg" alt="Spider-Man: Across the Spider-Verse filminin afişi" loading="lazy">
+                <span class="sira">01</span>
+            </figure>
+            <h3 lang="en">Spider-Man: Across the Spider-Verse</h3>
+            <p class="kunye">2023 · Animasyon, Aksiyon · 140 dk</p>
+            <p>Miles Morales çoklu evrende kendi yolunu çizmeye çalışıyor. Her sahnesi ayrı bir resim gibi.</p>
+            <div class="film-alt">
+                <span class="puan"><strong>8.6</strong> / 10</span>
+                <a href="https://www.imdb.com/title/tt9362722/" target="_blank" rel="noopener">IMDb</a>
+            </div>
+        </article>
+
+        <article class="film" data-tur="animasyon romantik">
+            <figure>
+                <img src="images/your-name.jpg" alt="Your Name filminin afişi" loading="lazy">
+                <span class="sira">02</span>
+            </figure>
+            <h3 lang="en">Your Name</h3>
+            <p class="kunye">2016 · Romantik, Animasyon · 106 dk</p>
+            <p>Hiç tanışmamış iki gencin bedenleri yer değiştirmeye başlıyor. Sonunu tahmin etmek zor.</p>
+            <div class="film-alt">
+                <span class="puan"><strong>8.4</strong> / 10</span>
+                <a href="https://www.imdb.com/title/tt5311514/" target="_blank" rel="noopener">IMDb</a>
+            </div>
+        </article>
+
+        <article class="film" data-tur="dram tarih">
+            <figure>
+                <img src="images/oppenheimer.jpg" alt="Oppenheimer filminin afişi" loading="lazy">
+                <span class="sira">03</span>
+            </figure>
+            <h3 lang="en">Oppenheimer</h3>
+            <p class="kunye">2023 · Dram, Tarih · 180 dk</p>
+            <p>Atom bombasını geliştiren fizikçinin hikâyesi. Üç saat sürüyor ama hiç sıkmıyor.</p>
+            <div class="film-alt">
+                <span class="puan"><strong>8.3</strong> / 10</span>
+                <a href="https://www.imdb.com/title/tt15398776/" target="_blank" rel="noopener">IMDb</a>
+            </div>
+        </article>
+
+        <article class="film" data-tur="aksiyon fantastik">
+            <figure>
+                <img src="images/infinity-war.jpg" alt="Avengers: Infinity War filminin afişi" loading="lazy">
+                <span class="sira">04</span>
+            </figure>
+            <h3 lang="en">Avengers: Infinity War</h3>
+            <p class="kunye">2018 · Aksiyon, Fantastik · 149 dk</p>
+            <p>Yenilmezler, evrenin yarısını yok etmek isteyen Thanos'u durdurmaya çalışıyor.</p>
+            <div class="film-alt">
+                <span class="puan"><strong>8.4</strong> / 10</span>
+                <a href="https://www.imdb.com/title/tt4154756/" target="_blank" rel="noopener">IMDb</a>
+            </div>
+        </article>
+
+        <article class="film" data-tur="dram gerilim">
+            <figure>
+                <img src="images/joker.jpg" alt="Joker filminin afişi" loading="lazy">
+                <span class="sira">05</span>
+            </figure>
+            <h3 lang="en">Joker</h3>
+            <p class="kunye">2019 · Gerilim, Dram · 122 dk</p>
+            <p>Toplumdan dışlanan bir komedyenin hikâyesi. Joaquin Phoenix'in oyunculuğu için bile izlenir.</p>
+            <div class="film-alt">
+                <span class="puan"><strong>8.1</strong> / 10</span>
+                <a href="https://www.imdb.com/title/tt7286456/" target="_blank" rel="noopener">IMDb</a>
+            </div>
+        </article>
+
+        <article class="film" data-tur="bilimkurgu aksiyon">
+            <figure>
+                <img src="images/dune.jpg" alt="Dune filminin afişi" loading="lazy">
+                <span class="sira">06</span>
+            </figure>
+            <h3 lang="en">Dune</h3>
+            <p class="kunye">2021 · Bilim Kurgu · 155 dk</p>
+            <p>Çöl gezegeni Arrakis'te geçen destansı bir hikâyenin ilk yarısı. İkinci filmle birlikte izlemek lazım.</p>
+            <div class="film-alt">
+                <span class="puan"><strong>8.0</strong> / 10</span>
+                <a href="https://www.imdb.com/title/tt1160419/" target="_blank" rel="noopener">IMDb</a>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="sonuc-yok" id="sonuc-yok">Bu aramaya uyan bir film bulamadım.</p>
+
+</main>
+
+<footer>
+    <div class="kapsayici">
+        <p>© 2026 Movie Zone · Web Teknolojileri dönem ödevi</p>
+        <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="filmler.html">Filmler</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
